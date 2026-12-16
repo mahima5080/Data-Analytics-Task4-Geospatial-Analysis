@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_ca663102000ad276043d0a8d90b48e7f {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+    
+            
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_ca663102000ad276043d0a8d90b48e7f" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_ca663102000ad276043d0a8d90b48e7f = L.map(
+                "map_ca663102000ad276043d0a8d90b48e7f",
+                {
+                    center: [39.5, -98.35],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 4,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_c5aa7ce84be97944d9cdffb6266ef494 = L.tileLayer(
+                "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 20,
+  "maxNativeZoom": 20,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
+  "subdomains": "abcd",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_c5aa7ce84be97944d9cdffb6266ef494.addTo(map_ca663102000ad276043d0a8d90b48e7f);
+        
+    
+            var heat_map_9c109cc039565b0d21d2641e9833e672 = L.heatLayer(
+                [[41.8781, -87.6298, 16.5], [30.2672, -97.7431, 14.2], [47.6062, -122.3321, 12.8], [34.0522, -118.2437, 19.8], [39.7392, -104.9903, 8.9], [32.7157, -117.1611, 8.7], [36.1627, -86.7816, 8.1], [44.9778, -93.265, 7.6], [25.7617, -80.1918, 11.9], [33.749, -84.388, 11.2], [42.3601, -71.0589, 10.5], [33.4484, -112.074, 9.8], [40.7128, -74.006, 21.5], [29.7604, -95.3698, 13.5], [32.7767, -96.797, 12.4]],
+                {
+  "minOpacity": 0.5,
+  "maxZoom": 6,
+  "radius": 28,
+  "blur": 18,
+}
+            );
+        
+    
+            heat_map_9c109cc039565b0d21d2641e9833e672.addTo(map_ca663102000ad276043d0a8d90b48e7f);
+        
+    
+            var marker_8708a27fe16dfc602a13a361783c9aa8 = L.marker(
+                [41.8781, -87.6298],
+                {
+}
+            ).addTo(map_ca663102000ad276043d0a8d90b48e7f);
+        
+    
+            var icon_c2c796960e19b89550d62bc9aa9d2ca1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_ea20b61d440d35cd85648a5ef87cd43e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_2c532411c1e05c43bdf49300b6dfc146 = $(`<div id="html_2c532411c1e05c43bdf49300b6dfc146" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin-bottom: 4px;">Chicago, IL (60601)</h4>             <b>Status:</b> TOP TARGET: Recommended New Store<br>             <b>Online Demand:</b> $1,650,000<br>             <b>Existing Stores:</b> 0<br>             <b>Opportunity Score:</b> 100.0 / 100         </div>         </div>`)[0];
+                popup_ea20b61d440d35cd85648a5ef87cd43e.setContent(html_2c532411c1e05c43bdf49300b6dfc146);
+            
+        
+
+        marker_8708a27fe16dfc602a13a361783c9aa8.bindPopup(popup_ea20b61d440d35cd85648a5ef87cd43e)
+        ;
+
+        
+    
+    
+            marker_8708a27fe16dfc602a13a361783c9aa8.bindTooltip(
+                `<div>
+                     Chicago, IL — Score: 100.0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_8708a27fe16dfc602a13a361783c9aa8.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_8708a27fe16dfc602a13a361783c9aa8.setIcon(icon_c2c796960e19b89550d62bc9aa9d2ca1);
+            
+    
+            var marker_6a5b044870fa778b0c4e965856dffc81 = L.marker(
+                [30.2672, -97.7431],
+                {
+}
+            ).addTo(map_ca663102000ad276043d0a8d90b48e7f);
+        
+    
+            var icon_148430a9344245734c41b06289077fbf = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cf2581e16a0ef840b04c25c301786b32 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e60803b78728ae32a563eedd2c49f37b = $(`<div id="html_e60803b78728ae32a563eedd2c49f37b" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin-bottom: 4px;">Austin, TX (73301)</h4>             <b>Status:</b> TOP TARGET: Recommended New Store<br>             <b>Online Demand:</b> $1,420,000<br>             <b>Existing Stores:</b> 0<br>             <b>Opportunity Score:</b> 84.4 / 100         </div>         </div>`)[0];
+                popup_cf2581e16a0ef840b04c25c301786b32.setContent(html_e60803b78728ae32a563eedd2c49f37b);
+            
+        
+
+        marker_6a5b044870fa778b0c4e965856dffc81.bindPopup(popup_cf2581e16a0ef840b04c25c301786b32)
+        ;
+
+        
+    
+    
+            marker_6a5b044870fa778b0c4e965856dffc81.bindTooltip(
+                `<div>
+                     Austin, TX — Score: 84.4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_6a5b044870fa778b0c4e965856dffc81.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6a5b044870fa778b0c4e965856dffc81.setIcon(icon_148430a9344245734c41b06289077fbf);
+            
+    
+            var marker_b8b79b6582e93dfb907918cc325e23bc = L.marker(
+                [47.6062, -122.3321],
+                {
+}
+            ).addTo(map_ca663102000ad276043d0a8d90b48e7f);
+        
+    
+            var icon_0268a9188001c4877438855997a71ff6 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "star",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d3b68e17d232d47c7ecbc2cce43fbdf6 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_03fa42b51ccfb35f682a05d8c9c05f4d = $(`<div id="html_03fa42b51ccfb35f682a05d8c9c05f4d" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin-bottom: 4px;">Seattle, WA (98101)</h4>             <b>Status:</b> TOP TARGET: Recommended New Store<br>             <b>Online Demand:</b> $1,280,000<br>             <b>Existing Stores:</b> 0<br>             <b>Opportunity Score:</b> 74.9 / 100         </div>         </div>`)[0];
+                popup_d3b68e17d232d47c7ecbc2cce43fbdf6.setContent(html_03fa42b51ccfb35f682a05d8c9c05f4d);
+            
+        
+
+        marker_b8b79b6582e93dfb907918cc325e23bc.bindPopup(popup_d3b68e17d232d47c7ecbc2cce43fbdf6)
+        ;
+
+        
+    
+    
+            marker_b8b79b6582e93dfb907918cc325e23bc.bindTooltip(
+                `<div>
+                     Seattle, WA — Score: 74.9
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_b8b79b6582e93dfb907918cc325e23bc.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_b8b79b6582e93dfb907918cc325e23bc.setIcon(icon_0268a9188001c4877438855997a71ff6);
+            
+    
+            var marker_4a779d5238cd784369e98541b4d39f2b = L.marker(
+                [34.0522, -118.2437],
+                {
+}
+            ).addTo(map_ca663102000ad276043d0a8d90b48e7f);
+        
+    
+            var icon_24076506ab1185e4de404103bd1620bc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6d22e22f5ce0f29dc9e75c1594348800 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_6c0e2eccca40646d37ac73fd7fe2dcbe = $(`<div id="html_6c0e2eccca40646d37ac73fd7fe2dcbe" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin-bottom: 4px;">Los Angeles, CA (90001)</h4>             <b>Status:</b> Well-Served Market<br>             <b>Online Demand:</b> $1,980,000<br>             <b>Existing Stores:</b> 1<br>             <b>Opportunity Score:</b> 32.8 / 100         </div>         </div>`)[0];
+                popup_6d22e22f5ce0f29dc9e75c1594348800.setContent(html_6c0e2eccca40646d37ac73fd7fe2dcbe);
+            
+        
+
+        marker_4a779d5238cd784369e98541b4d39f2b.bindPopup(popup_6d22e22f5ce0f29dc9e75c1594348800)
+        ;
+
+        
+    
+    
+            marker_4a779d5238cd784369e98541b4d39f2b.bindTooltip(
+                `<div>
+                     Los Angeles, CA — Score: 32.8
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_4a779d5238cd784369e98541b4d39f2b.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_4a779d5238cd784369e98541b4d39f2b.setIcon(icon_24076506ab1185e4de404103bd1620bc);
+            
+    
+            var marker_45367b3e00c331280a9c318a4b4369b4 = L.marker(
+                [39.7392, -104.9903],
+                {
+}
+            ).addTo(map_ca663102000ad276043d0a8d90b48e7f);
+        
+    
+            var icon_18d4c35827b52e241d787e14376f8dbc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0352283b09b806c07f3a1c81a00f9563 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d09afe2782c0482842f0ef513027fd7c = $(`<div id="html_d09afe2782c0482842f0ef513027fd7c" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin-bottom: 4px;">Denver, CO (80201)</h4>             <b>Status:</b> Well-Served Market<br>             <b>Online Demand:</b> $890,000<br>             <b>Existing Stores:</b> 1<br>             <b>Opportunity Score:</b> 8.1 / 100         </div>         </div>`)[0];
+                popup_0352283b09b806c07f3a1c81a00f9563.setContent(html_d09afe2782c0482842f0ef513027fd7c);
+            
+        
+
+        marker_45367b3e00c331280a9c318a4b4369b4.bindPopup(popup_0352283b09b806c07f3a1c81a00f9563)
+        ;
+
+        
+    
+    
+            marker_45367b3e00c331280a9c318a4b4369b4.bindTooltip(
+                `<div>
+                     Denver, CO — Score: 8.1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_45367b3e00c331280a9c318a4b4369b4.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_45367b3e00c331280a9c318a4b4369b4.setIcon(icon_18d4c35827b52e241d787e14376f8dbc);
+            
+    
+            var marker_789b5cad54d4ed8dab3a5e66a315d060 = L.marker(
+                [32.7157, -117.1611],
+                {
+}
+            ).addTo(map_ca663102000ad276043d0a8d90b48e7f);
+        
+    
+            var icon_678aa2f9d760942d0bc2679bfb6d2231 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_217a064be3b9ae539bf0c85e82b0a617 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_d30b0e15f0f7a7d8aa8930f6b9c434ae = $(`<div id="html_d30b0e15f0f7a7d8aa8930f6b9c434ae" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin-bottom: 4px;">San Diego, CA (92101)</h4>             <b>Status:</b> Well-Served Market<br>             <b>Online Demand:</b> $870,000<br>             <b>Existing Stores:</b> 1<br>             <b>Opportunity Score:</b> 7.7 / 100         </div>         </div>`)[0];
+                popup_217a064be3b9ae539bf0c85e82b0a617.setContent(html_d30b0e15f0f7a7d8aa8930f6b9c434ae);
+            
+        
+
+        marker_789b5cad54d4ed8dab3a5e66a315d060.bindPopup(popup_217a064be3b9ae539bf0c85e82b0a617)
+        ;
+
+        
+    
+    
+            marker_789b5cad54d4ed8dab3a5e66a315d060.bindTooltip(
+                `<div>
+                     San Diego, CA — Score: 7.7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_789b5cad54d4ed8dab3a5e66a315d060.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_789b5cad54d4ed8dab3a5e66a315d060.setIcon(icon_678aa2f9d760942d0bc2679bfb6d2231);
+            
+    
+            var marker_5ddf8e3c285597166955327000d8210c = L.marker(
+                [36.1627, -86.7816],
+                {
+}
+            ).addTo(map_ca663102000ad276043d0a8d90b48e7f);
+        
+    
+            var icon_82f99a32ddf0c02ebe875a0f2bec78e8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d30eee65b53551f4bbd1f16db4c1ceb8 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_4cd0f6416b0a9b4758624afb245b96bd = $(`<div id="html_4cd0f6416b0a9b4758624afb245b96bd" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin-bottom: 4px;">Nashville, TN (37201)</h4>             <b>Status:</b> Well-Served Market<br>             <b>Online Demand:</b> $810,000<br>             <b>Existing Stores:</b> 1<br>             <b>Opportunity Score:</b> 6.3 / 100         </div>         </div>`)[0];
+                popup_d30eee65b53551f4bbd1f16db4c1ceb8.setContent(html_4cd0f6416b0a9b4758624afb245b96bd);
+            
+        
+
+        marker_5ddf8e3c285597166955327000d8210c.bindPopup(popup_d30eee65b53551f4bbd1f16db4c1ceb8)
+        ;
+
+        
+    
+    
+            marker_5ddf8e3c285597166955327000d8210c.bindTooltip(
+                `<div>
+                     Nashville, TN — Score: 6.3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_5ddf8e3c285597166955327000d8210c.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_5ddf8e3c285597166955327000d8210c.setIcon(icon_82f99a32ddf0c02ebe875a0f2bec78e8);
+            
+    
+            var marker_fc9680345397ee4f19ea13afbb7d5515 = L.marker(
+                [44.9778, -93.265],
+                {
+}
+            ).addTo(map_ca663102000ad276043d0a8d90b48e7f);
+        
+    
+            var icon_0611b930cbd9ac850c0179d64cb4167a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_be84de5d5096c53d0fc0231151437b5f = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_e445f877ffa3c3572f75c106c6408bf7 = $(`<div id="html_e445f877ffa3c3572f75c106c6408bf7" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin-bottom: 4px;">Minneapolis, MN (55401)</h4>             <b>Status:</b> Well-Served Market<br>             <b>Online Demand:</b> $760,000<br>             <b>Existing Stores:</b> 1<br>             <b>Opportunity Score:</b> 5.2 / 100         </div>         </div>`)[0];
+                popup_be84de5d5096c53d0fc0231151437b5f.setContent(html_e445f877ffa3c3572f75c106c6408bf7);
+            
+        
+
+        marker_fc9680345397ee4f19ea13afbb7d5515.bindPopup(popup_be84de5d5096c53d0fc0231151437b5f)
+        ;
+
+        
+    
+    
+            marker_fc9680345397ee4f19ea13afbb7d5515.bindTooltip(
+                `<div>
+                     Minneapolis, MN — Score: 5.2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_fc9680345397ee4f19ea13afbb7d5515.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_fc9680345397ee4f19ea13afbb7d5515.setIcon(icon_0611b930cbd9ac850c0179d64cb4167a);
+            
+    
+            var marker_03f0dc9f5565fd4ff77f909cbb409238 = L.marker(
+                [25.7617, -80.1918],
+                {
+}
+            ).addTo(map_ca663102000ad276043d0a8d90b48e7f);
+        
+    
+            var icon_127fc48c928618cf3680b3cf247cc47a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_240329d1f9015c19d76c793a6aed7360 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_6b697eed1dbd10a69aad363e88021714 = $(`<div id="html_6b697eed1dbd10a69aad363e88021714" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin-bottom: 4px;">Miami, FL (33101)</h4>             <b>Status:</b> Well-Served Market<br>             <b>Online Demand:</b> $1,190,000<br>             <b>Existing Stores:</b> 2<br>             <b>Opportunity Score:</b> 4.1 / 100         </div>         </div>`)[0];
+                popup_240329d1f9015c19d76c793a6aed7360.setContent(html_6b697eed1dbd10a69aad363e88021714);
+            
+        
+
+        marker_03f0dc9f5565fd4ff77f909cbb409238.bindPopup(popup_240329d1f9015c19d76c793a6aed7360)
+        ;
+
+        
+    
+    
+            marker_03f0dc9f5565fd4ff77f909cbb409238.bindTooltip(
+                `<div>
+                     Miami, FL — Score: 4.1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_03f0dc9f5565fd4ff77f909cbb409238.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_03f0dc9f5565fd4ff77f909cbb409238.setIcon(icon_127fc48c928618cf3680b3cf247cc47a);
+            
+    
+            var marker_bd1f72ee41bb855f0876faedd40d2da7 = L.marker(
+                [33.749, -84.388],
+                {
+}
+            ).addTo(map_ca663102000ad276043d0a8d90b48e7f);
+        
+    
+            var icon_872717990a4eb2057f6e5a23b17d93be = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_39b780c9390b62caf5ee8ab4f43a7e95 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_89b8d0008f081bf0638fab90d66b9277 = $(`<div id="html_89b8d0008f081bf0638fab90d66b9277" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin-bottom: 4px;">Atlanta, GA (30301)</h4>             <b>Status:</b> Well-Served Market<br>             <b>Online Demand:</b> $1,120,000<br>             <b>Existing Stores:</b> 2<br>             <b>Opportunity Score:</b> 3.2 / 100         </div>         </div>`)[0];
+                popup_39b780c9390b62caf5ee8ab4f43a7e95.setContent(html_89b8d0008f081bf0638fab90d66b9277);
+            
+        
+
+        marker_bd1f72ee41bb855f0876faedd40d2da7.bindPopup(popup_39b780c9390b62caf5ee8ab4f43a7e95)
+        ;
+
+        
+    
+    
+            marker_bd1f72ee41bb855f0876faedd40d2da7.bindTooltip(
+                `<div>
+                     Atlanta, GA — Score: 3.2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_bd1f72ee41bb855f0876faedd40d2da7.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_bd1f72ee41bb855f0876faedd40d2da7.setIcon(icon_872717990a4eb2057f6e5a23b17d93be);
+            
+    
+            var marker_af621f9f15f3ec7dd686fd559098b53a = L.marker(
+                [42.3601, -71.0589],
+                {
+}
+            ).addTo(map_ca663102000ad276043d0a8d90b48e7f);
+        
+    
+            var icon_6e1361e6c037c36a98cfe33ae47755ad = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8366618c6d0cf1dffb714cc0adf98495 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_ae5a863b2bde1590bfa4eeea248bf0cc = $(`<div id="html_ae5a863b2bde1590bfa4eeea248bf0cc" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin-bottom: 4px;">Boston, MA (02101)</h4>             <b>Status:</b> Well-Served Market<br>             <b>Online Demand:</b> $1,050,000<br>             <b>Existing Stores:</b> 2<br>             <b>Opportunity Score:</b> 2.2 / 100         </div>         </div>`)[0];
+                popup_8366618c6d0cf1dffb714cc0adf98495.setContent(html_ae5a863b2bde1590bfa4eeea248bf0cc);
+            
+        
+
+        marker_af621f9f15f3ec7dd686fd559098b53a.bindPopup(popup_8366618c6d0cf1dffb714cc0adf98495)
+        ;
+
+        
+    
+    
+            marker_af621f9f15f3ec7dd686fd559098b53a.bindTooltip(
+                `<div>
+                     Boston, MA — Score: 2.2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_af621f9f15f3ec7dd686fd559098b53a.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_af621f9f15f3ec7dd686fd559098b53a.setIcon(icon_6e1361e6c037c36a98cfe33ae47755ad);
+            
+    
+            var marker_6329cbd2f9b992399057f01c50af7b70 = L.marker(
+                [33.4484, -112.074],
+                {
+}
+            ).addTo(map_ca663102000ad276043d0a8d90b48e7f);
+        
+    
+            var icon_fdb84fb5959dbf2bec14fa818cd53f1a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e2494ffa7a268a11d1ec135df1b464d3 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_5a5010c3f1e07a1b6ee77bd953ce0086 = $(`<div id="html_5a5010c3f1e07a1b6ee77bd953ce0086" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin-bottom: 4px;">Phoenix, AZ (85001)</h4>             <b>Status:</b> Well-Served Market<br>             <b>Online Demand:</b> $980,000<br>             <b>Existing Stores:</b> 2<br>             <b>Opportunity Score:</b> 1.3 / 100         </div>         </div>`)[0];
+                popup_e2494ffa7a268a11d1ec135df1b464d3.setContent(html_5a5010c3f1e07a1b6ee77bd953ce0086);
+            
+        
+
+        marker_6329cbd2f9b992399057f01c50af7b70.bindPopup(popup_e2494ffa7a268a11d1ec135df1b464d3)
+        ;
+
+        
+    
+    
+            marker_6329cbd2f9b992399057f01c50af7b70.bindTooltip(
+                `<div>
+                     Phoenix, AZ — Score: 1.3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_6329cbd2f9b992399057f01c50af7b70.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_6329cbd2f9b992399057f01c50af7b70.setIcon(icon_fdb84fb5959dbf2bec14fa818cd53f1a);
+            
+    
+            var marker_3d48613a3d7c766a46d2c38ca34c0153 = L.marker(
+                [40.7128, -74.006],
+                {
+}
+            ).addTo(map_ca663102000ad276043d0a8d90b48e7f);
+        
+    
+            var icon_2d8c2957f7dea4c67d8e20d14a6633e4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_658508442e88a8b221c55cd2c13a028e = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_7120e8608d6a08990429ac48f7b8c945 = $(`<div id="html_7120e8608d6a08990429ac48f7b8c945" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin-bottom: 4px;">New York, NY (10001)</h4>             <b>Status:</b> Well-Served Market<br>             <b>Online Demand:</b> $2,150,000<br>             <b>Existing Stores:</b> 5<br>             <b>Opportunity Score:</b> 1.2 / 100         </div>         </div>`)[0];
+                popup_658508442e88a8b221c55cd2c13a028e.setContent(html_7120e8608d6a08990429ac48f7b8c945);
+            
+        
+
+        marker_3d48613a3d7c766a46d2c38ca34c0153.bindPopup(popup_658508442e88a8b221c55cd2c13a028e)
+        ;
+
+        
+    
+    
+            marker_3d48613a3d7c766a46d2c38ca34c0153.bindTooltip(
+                `<div>
+                     New York, NY — Score: 1.2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_3d48613a3d7c766a46d2c38ca34c0153.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_3d48613a3d7c766a46d2c38ca34c0153.setIcon(icon_2d8c2957f7dea4c67d8e20d14a6633e4);
+            
+    
+            var marker_512203fab066639d2ff512fbc6d9b251 = L.marker(
+                [29.7604, -95.3698],
+                {
+}
+            ).addTo(map_ca663102000ad276043d0a8d90b48e7f);
+        
+    
+            var icon_a38d19621725a18dcebc148c82d29cc7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e2e44b38f7f270daebc19a6fa2624820 = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_1beb7ca31b1d4280284777dfe21cf922 = $(`<div id="html_1beb7ca31b1d4280284777dfe21cf922" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin-bottom: 4px;">Houston, TX (77001)</h4>             <b>Status:</b> Well-Served Market<br>             <b>Online Demand:</b> $1,350,000<br>             <b>Existing Stores:</b> 3<br>             <b>Opportunity Score:</b> 1.1 / 100         </div>         </div>`)[0];
+                popup_e2e44b38f7f270daebc19a6fa2624820.setContent(html_1beb7ca31b1d4280284777dfe21cf922);
+            
+        
+
+        marker_512203fab066639d2ff512fbc6d9b251.bindPopup(popup_e2e44b38f7f270daebc19a6fa2624820)
+        ;
+
+        
+    
+    
+            marker_512203fab066639d2ff512fbc6d9b251.bindTooltip(
+                `<div>
+                     Houston, TX — Score: 1.1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_512203fab066639d2ff512fbc6d9b251.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_512203fab066639d2ff512fbc6d9b251.setIcon(icon_a38d19621725a18dcebc148c82d29cc7);
+            
+    
+            var marker_37d5ffd53102ef83d09e6c0834d55b4f = L.marker(
+                [32.7767, -96.797],
+                {
+}
+            ).addTo(map_ca663102000ad276043d0a8d90b48e7f);
+        
+    
+            var icon_2435dd35d7c033ba68f39104f5da2b32 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_572d9a4c524990915b46746cd3b49cbc = L.popup({
+  "maxWidth": 250,
+});
+
+        
+            
+                var html_4d223449f52d95b749ff2d52f9801416 = $(`<div id="html_4d223449f52d95b749ff2d52f9801416" style="width: 100.0%; height: 100.0%;">         <div style="font-family: Arial; width: 220px;">             <h4 style="margin-bottom: 4px;">Dallas, TX (75201)</h4>             <b>Status:</b> Well-Served Market<br>             <b>Online Demand:</b> $1,240,000<br>             <b>Existing Stores:</b> 3<br>             <b>Opportunity Score:</b> 0.0 / 100         </div>         </div>`)[0];
+                popup_572d9a4c524990915b46746cd3b49cbc.setContent(html_4d223449f52d95b749ff2d52f9801416);
+            
+        
+
+        marker_37d5ffd53102ef83d09e6c0834d55b4f.bindPopup(popup_572d9a4c524990915b46746cd3b49cbc)
+        ;
+
+        
+    
+    
+            marker_37d5ffd53102ef83d09e6c0834d55b4f.bindTooltip(
+                `<div>
+                     Dallas, TX — Score: 0.0
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                {
+                    const element = marker_37d5ffd53102ef83d09e6c0834d55b4f.getElement();
+                    if (element) {
+                        element.style.width = "";
+                        element.style.height = "";
+                        element.style.marginLeft = "";
+                        element.style.marginTop = "";
+                    }
+                }
+                marker_37d5ffd53102ef83d09e6c0834d55b4f.setIcon(icon_2435dd35d7c033ba68f39104f5da2b32);
+            
+</script>
+</html>
